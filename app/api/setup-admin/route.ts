@@ -8,8 +8,8 @@ export async function GET() {
   try {
     await connectDB();
 
-    const email = "admin@themusafirdiaries.com";
-    const password = "TMD!Admin#2026@Secure";
+    const email = "admin@shabnamtravels.com";
+    const password = "shabnamadmin123";
 
     const existingAdmin = await User.findOne({
       email,
@@ -25,7 +25,7 @@ export async function GET() {
     const hashedPassword = await bcrypt.hash(password, 12);
 
     await User.create({
-      name: "The Musafir Diaries Admin",
+      name: "Shabnam Travels Admin",
       email,
       password: hashedPassword,
       role: "admin",

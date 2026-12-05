@@ -1,6 +1,7 @@
 
 import Image from "next/image";
 import {
+  ArrowUpRight,
   Compass,
   Mountain,
   UtensilsCrossed,
@@ -9,27 +10,30 @@ import {
 const EXPERIENCES = [
   {
     number: "01",
-    title: "Mountain Adventures",
+    title: "Into the Mountains",
+    category: "Adventure & Discovery",
     description:
-      "Feel the mountains beyond the viewpoint — through open roads, high valleys and moments that invite you to go a little further.",
+      "Follow winding mountain roads, discover breathtaking valleys and find new perspectives in the heart of the Himalayas.",
     image: "/images/experiences/mountain-adventures.webp",
     icon: Mountain,
     featured: true,
   },
   {
     number: "02",
-    title: "Slow Mountain Moments",
+    title: "Slow Mountain Living",
+    category: "Peace & Nature",
     description:
-      "Quiet mornings, forest walks, peaceful viewpoints and the simple pleasure of having nowhere else to be.",
+      "Picture peaceful mornings, forest trails, fresh mountain air and time to simply enjoy being away.",
     image: "/images/experiences/slow-mountain-moments.webp",
     icon: Compass,
     featured: false,
   },
   {
     number: "03",
-    title: "Local Flavours & Culture",
+    title: "Flavours of Himachal",
+    category: "Food & Local Culture",
     description:
-      "Discover the character of the mountains through local flavours, traditions, stories and places that feel wonderfully unhurried.",
+      "Get closer to the region through its traditional food, local culture, warm hospitality and everyday stories.",
     image: "/images/experiences/local-flavours-culture.webp",
     icon: UtensilsCrossed,
     featured: false,
@@ -39,15 +43,21 @@ const EXPERIENCES = [
 export default function TravelExperiencesGrid() {
   return (
     <div className="grid gap-5 lg:grid-cols-12 lg:gap-6">
-      {/* Featured Experience */}
+      {/* Featured experience */}
       <div className="lg:col-span-7">
-        <ExperienceCard experience={EXPERIENCES[0]} featured />
+        <ExperienceCard
+          experience={EXPERIENCES[0]}
+          featured
+        />
       </div>
 
-      {/* Secondary Experiences */}
-      <div className="grid gap-5 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1 lg:gap-6">
+      {/* Supporting experiences */}
+      <div className="grid gap-5 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
         {EXPERIENCES.slice(1).map((experience) => (
-          <div key={experience.number} className="min-h-[300px]">
+          <div
+            key={experience.number}
+            className="min-h-[280px] lg:min-h-[296px]"
+          >
             <ExperienceCard experience={experience} />
           </div>
         ))}
@@ -56,8 +66,10 @@ export default function TravelExperiencesGrid() {
   );
 }
 
+type Experience = (typeof EXPERIENCES)[number];
+
 interface ExperienceCardProps {
-  experience: (typeof EXPERIENCES)[number];
+  experience: Experience;
   featured?: boolean;
 }
 
@@ -68,106 +80,104 @@ function ExperienceCard({
   const Icon = experience.icon;
 
   return (
-    <div className="group block h-full">
-      <article
-        className={[
-          "relative isolate h-full min-h-[300px] overflow-hidden rounded-[28px] bg-[#0D2747]",
-          "shadow-[0_20px_60px_rgba(0,0,0,0.16)]",
+    <article
+      className={[
+        "group relative isolate h-full min-h-[310px] overflow-hidden rounded-[26px] bg-[#102D24] sm:rounded-[30px]",
+        "shadow-[0_24px_65px_rgba(0,0,0,0.18)]",
+        featured
+          ? "min-h-[450px] sm:min-h-[540px] lg:min-h-[620px]"
+          : "lg:min-h-[296px]",
+      ].join(" ")}
+    >
+      {/* Image */}
+      <Image
+        src={experience.image}
+        alt={`${experience.title} in Himachal Pradesh`}
+        fill
+        sizes={
           featured
-            ? "min-h-[540px] sm:min-h-[580px] lg:min-h-[620px]"
-            : "lg:min-h-[296px]",
-        ].join(" ")}
-      >
-        {/* Image */}
-        <Image
-          src={experience.image}
-          alt={experience.title}
-          fill
-          sizes={
-            featured
-              ? "(max-width: 1024px) 100vw, 58vw"
-              : "(max-width: 1024px) 100vw, 42vw"
-          }
-          className="object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.06] motion-reduce:transform-none"
-        />
+            ? "(max-width: 1024px) 100vw, 58vw"
+            : "(max-width: 1024px) 100vw, 42vw"
+        }
+        className="object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.07] motion-reduce:transform-none"
+      />
 
-        {/* Cinematic overlay */}
-        <div
-          aria-hidden="true"
-          className={[
-            "absolute inset-0 transition-opacity duration-500",
-            featured
-              ? "bg-gradient-to-t from-[#071A33] via-[#071A33]/45 to-[#071A33]/5"
-              : "bg-gradient-to-t from-[#071A33] via-[#071A33]/55 to-transparent",
-            "group-hover:opacity-95 motion-reduce:transition-none",
-          ].join(" ")}
-        />
+      {/* Image overlay */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-gradient-to-t from-[#102D24] via-[#102D24]/50 to-[#102D24]/10"
+      />
 
-        {/* Top accent */}
-        <div
-          aria-hidden="true"
-          className="absolute left-6 top-6 h-px w-10 bg-[#F59E0B] transition-[width] duration-500 group-hover:w-16 motion-reduce:transition-none"
-        />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-gradient-to-r from-[#102D24]/25 to-transparent"
+      />
 
-        {/* Number */}
-        <span className="absolute right-6 top-5 font-serif text-sm text-white/45">
-          {experience.number}
+      {/* Top details */}
+      <div className="absolute inset-x-5 top-5 flex items-center justify-between sm:inset-x-7 sm:top-7">
+        <span className="flex h-11 w-11 items-center justify-center rounded-full border border-white/25 bg-[#102D24]/35 text-[#D0B17A] backdrop-blur-md">
+          <Icon className="h-5 w-5" strokeWidth={1.5} />
         </span>
 
-        {/* Icon */}
-        <div
-          aria-hidden="true"
+        <span className="font-serif text-sm tracking-widest text-white/65">
+          {experience.number}
+        </span>
+      </div>
+
+      {/* Content */}
+      <div
+        className={[
+          "absolute inset-x-0 bottom-0",
+          featured ? "p-6 sm:p-8 lg:p-9" : "p-5 sm:p-6",
+        ].join(" ")}
+      >
+        <div className="mb-4 flex items-center gap-3">
+          <span className="h-px w-8 bg-[#D0B17A]" />
+
+          <p className="text-[9px] font-bold uppercase tracking-[0.22em] text-[#D0B17A]">
+            {experience.category}
+          </p>
+        </div>
+
+        <h3
           className={[
-            "absolute flex items-center justify-center rounded-full border border-white/15 bg-[#071A33]/30 text-white/80 backdrop-blur-md transition-colors duration-300",
+            "max-w-xl font-serif font-medium leading-[0.98] tracking-[-0.035em] text-white",
             featured
-              ? "left-6 top-16 h-11 w-11 sm:left-8 sm:top-16"
-              : "left-6 top-16 h-10 w-10",
-            "group-hover:border-[#087E8B]/70 group-hover:bg-[#087E8B] group-hover:text-white motion-reduce:transition-none",
+              ? "text-4xl sm:text-5xl lg:text-[58px]"
+              : "text-3xl sm:text-4xl",
           ].join(" ")}
         >
-          <Icon className={featured ? "h-5 w-5" : "h-4 w-4"} />
-        </div>
+          {experience.title}
+        </h3>
 
-        {/* Content */}
-        <div
+        <p
           className={[
-            "absolute inset-x-0 bottom-0",
-            featured ? "p-6 sm:p-8 lg:p-9" : "p-5 sm:p-6",
+            "mt-4 max-w-xl leading-7 text-white/70",
+            featured ? "text-sm sm:text-base" : "text-xs sm:text-sm",
           ].join(" ")}
         >
-          <p className="mb-3 text-[9px] font-semibold uppercase tracking-[0.22em] text-[#1597C7]">
-            Himalayan Experience
-          </p>
+          {experience.description}
+        </p>
 
-          <h3
-            className={[
-              "max-w-2xl font-serif leading-[0.96] tracking-[-0.025em] text-white",
-              featured
-                ? "text-4xl sm:text-5xl lg:text-6xl"
-                : "text-2xl sm:text-3xl",
-            ].join(" ")}
-          >
-            {experience.title}
-          </h3>
+        <div className="mt-6 flex items-center justify-between border-t border-white/20 pt-5">
+          <span className="text-[9px] font-semibold uppercase tracking-[0.18em] text-white/55">
+            Discover the feeling
+          </span>
 
-          <p
-            className={[
-              "mt-4 leading-6 text-white/65",
-              featured
-                ? "max-w-xl text-sm sm:text-base"
-                : "line-clamp-2 max-w-lg text-xs sm:text-sm",
-            ].join(" ")}
+          <span
+            aria-hidden="true"
+            className="flex h-10 w-10 items-center justify-center rounded-full bg-[#FAF8F2] text-[#173D32] transition-all duration-300 group-hover:rotate-45 group-hover:bg-[#D0B17A]"
           >
-            {experience.description}
-          </p>
+            <ArrowUpRight className="h-4 w-4" />
+          </span>
         </div>
+      </div>
 
-        {/* Hover border */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 rounded-[28px] border border-white/0 transition-colors duration-500 group-hover:border-white/20 motion-reduce:transition-none"
-        />
-      </article>
-    </div>
+      {/* Hover border */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 rounded-[26px] border border-white/0 transition-colors duration-500 group-hover:border-white/25 sm:rounded-[30px]"
+      />
+    </article>
   );
 }

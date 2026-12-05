@@ -1,3 +1,4 @@
+
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
@@ -5,63 +6,38 @@ import { FEATURED_PACKAGES_SECTION } from "./packagesData";
 
 export default function FeaturedPackagesHeader() {
   return (
-    <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+    <div className="mb-10 flex flex-col justify-between gap-6 sm:mb-14 lg:flex-row lg:items-end">
       <div className="max-w-2xl">
-        {/* Eyebrow */}
-        <div className="flex items-center gap-3">
-          <span
-            aria-hidden="true"
-            className="h-px w-10 bg-[#F59E0B] sm:w-12"
-          />
+        <div className="mb-5 flex items-center gap-3">
+          <span className="h-px w-10 bg-[#B18A50]" />
 
-          <span className="text-[10px] font-semibold uppercase tracking-[0.28em] text-[#087E8B] sm:text-xs">
+          <span className="text-[10px] font-semibold uppercase tracking-[0.25em] text-[#477B61]">
             {FEATURED_PACKAGES_SECTION.eyebrow}
           </span>
         </div>
 
-        {/* Heading */}
-        <h2
-          id="featured-packages-heading"
-          className="mt-5 font-serif text-[42px] leading-[0.98] tracking-[-0.035em] text-[#071A33] sm:text-5xl md:text-6xl lg:text-[68px]"
-        >
-          {FEATURED_PACKAGES_SECTION.title.lineOne}
-          <br />
-          <span className="text-[#087E8B]">
-            {FEATURED_PACKAGES_SECTION.title.lineTwo}
+        <h2 className="font-serif text-4xl font-medium leading-[1.08] tracking-[-0.04em] text-[#183D32] sm:text-5xl lg:text-6xl">
+          {FEATURED_PACKAGES_SECTION.title}
+          <span className="mt-1 block italic text-[#477B61]">
+            {FEATURED_PACKAGES_SECTION.highlight}
           </span>
         </h2>
 
-        {/* Description */}
-        <p className="mt-6 max-w-xl text-base leading-7 text-[#0D2747]/70 sm:text-lg sm:leading-8">
+        <p className="mt-5 max-w-xl text-sm leading-7 text-[#626C64] sm:text-base">
           {FEATURED_PACKAGES_SECTION.description}
         </p>
       </div>
 
-      {/* Explore link */}
-      <div className="shrink-0">
-        <Link
-          href={FEATURED_PACKAGES_SECTION.exploreHref}
-          className="group inline-flex items-center gap-4 text-sm font-semibold text-[#071A33]"
-        >
-          <span className="relative pb-1">
-            {FEATURED_PACKAGES_SECTION.exploreLabel}
+      <Link
+        href={FEATURED_PACKAGES_SECTION.href}
+        className="group inline-flex w-fit shrink-0 items-center gap-4 border-b border-[#B18A50] pb-3 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#183D32] transition-colors hover:text-[#477B61]"
+      >
+        {FEATURED_PACKAGES_SECTION.linkLabel}
 
-            <span
-              aria-hidden="true"
-              className="absolute bottom-0 left-0 h-px w-full origin-left bg-[#087E8B] transition-transform duration-300 group-hover:scale-x-0"
-            />
-
-            <span
-              aria-hidden="true"
-              className="absolute bottom-0 left-0 h-px w-full origin-left scale-x-0 bg-[#F59E0B] transition-transform duration-300 group-hover:scale-x-100"
-            />
-          </span>
-
-          <span className="flex h-11 w-11 items-center justify-center rounded-full border border-[#071A33]/15 bg-[#FAF9F5] transition-all duration-300 group-hover:border-[#087E8B] group-hover:bg-[#087E8B] group-hover:text-white">
-            <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </span>
-        </Link>
-      </div>
+        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#183D32] text-white transition-all duration-300 group-hover:rotate-45 group-hover:bg-[#B18A50]">
+          <ArrowUpRight size={15} />
+        </span>
+      </Link>
     </div>
   );
 }

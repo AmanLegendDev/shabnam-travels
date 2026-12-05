@@ -1,3 +1,4 @@
+
 import Image from "next/image";
 import Link from "next/link";
 
@@ -5,30 +6,28 @@ export default function NavbarLogo() {
   return (
     <Link
       href="/"
-      aria-label="The Musafir Diaries home"
-      className="group flex shrink-0 items-center gap-2.5"
+      aria-label="Shabnam Travels home"
+      className="group flex shrink-0 items-center gap-3"
     >
-      {/* Brand mark */}
-      <span className="relative flex h-[52px] w-[52px] shrink-0 items-center justify-center">
-    <Image
-  src="/logo.png"
-  alt="The Musafir Diaries"
-  width={52}
-  height={52}
-  sizes="52px"
-  priority
-  className="h-[52px] w-[52px] object-contain transition-transform duration-200 group-hover:scale-[1.03]"
-/>
+      <span className="relative flex h-[48px] w-[48px] shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#C5A875]/30 bg-[#173D32]/[0.045] sm:h-[54px] sm:w-[54px]">
+        <Image
+          src="/logo.png"
+          alt="Shabnam Travels"
+          width={54}
+          height={54}
+          sizes="54px"
+          priority
+          className="h-full w-full object-contain p-1 transition-transform duration-300 group-hover:scale-105"
+        />
       </span>
 
-      {/* Brand name */}
-      <span className="flex flex-col leading-[0.9]">
-        <span className="font-serif text-[16px] font-semibold tracking-[-0.025em] text-[#071A33]">
-          The Musafir
+      <span className="flex flex-col leading-none">
+        <span className="font-serif text-[19px] font-semibold tracking-[-0.035em] text-[#173D32] sm:text-[21px]">
+          Shabnam
         </span>
 
-        <span className="mt-1 font-serif text-[16px] font-semibold tracking-[-0.025em] text-[#087E8B]">
-          Diaries
+        <span className="mt-[5px] text-[9px] font-semibold uppercase tracking-[0.29em] text-[#A68B5B] sm:text-[10px]">
+          Travels
         </span>
       </span>
     </Link>

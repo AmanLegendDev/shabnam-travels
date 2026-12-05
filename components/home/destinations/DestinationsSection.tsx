@@ -1,6 +1,6 @@
 
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 import DestinationsHeader from "./DestinationsHeader";
 import DestinationGrid from "./DestinationGrid";
@@ -49,56 +49,49 @@ export default function DestinationsSection({
     <section
       id="destinations"
       aria-labelledby="destinations-heading"
-      className="relative overflow-hidden bg-[#FAF9F5] py-24 sm:py-28 lg:py-36"
+      className="relative isolate overflow-hidden bg-[#FAF8F2] py-24 sm:py-28 lg:py-36"
     >
-      {/* Decorative elements */}
+      {/* Background atmosphere */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-0 top-28 h-px w-32 bg-[#087E8B]/20 sm:w-48"
+        className="pointer-events-none absolute -left-40 top-24 -z-10 h-[380px] w-[380px] rounded-full bg-[#173D32]/[0.045] blur-3xl"
       />
 
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-24 right-0 h-px w-40 bg-[#F59E0B]/20 sm:w-64"
+        className="pointer-events-none absolute -right-40 bottom-10 -z-10 h-[420px] w-[420px] rounded-full bg-[#D0B17A]/[0.12] blur-3xl"
+      />
+
+      {/* Editorial edge details */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute left-0 top-32 h-px w-20 bg-[#D0B17A] sm:w-36"
       />
 
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-32 top-20 h-72 w-72 rounded-full bg-[#1597C7]/[0.035] blur-3xl"
+        className="pointer-events-none absolute right-0 top-1/2 h-px w-16 bg-[#173D32]/15 sm:w-28"
       />
 
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-32 bottom-10 h-72 w-72 rounded-full bg-[#F59E0B]/[0.035] blur-3xl"
-      />
-
-      <div className="relative z-10 mx-auto max-w-[1440px] px-6 sm:px-8 lg:px-12 xl:px-16">
+      <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 xl:px-16">
         <DestinationsHeader />
 
+        {/* Destination cards */}
         <DestinationGrid destinations={visibleDestinations} />
 
-        <div className="mt-14 flex justify-center sm:mt-16 lg:mt-20">
+        {/* Bottom editorial footer */}
+        <div className="mt-12 flex flex-col gap-5 border-t border-[#173D32]/10 pt-7 sm:mt-16 sm:flex-row sm:items-center sm:justify-between">
+          <p className="font-serif text-lg italic text-[#173D32]/65">
+            Your next unforgettable journey begins here.
+          </p>
+
           <Link
             href="/destinations"
-            className="group inline-flex items-center gap-4 rounded-full text-sm font-semibold tracking-[0.02em] text-[#071A33] transition-colors duration-200 hover:text-[#087E8B] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#087E8B]/20"
+            className="group inline-flex w-fit items-center gap-2 text-[10px] font-bold uppercase tracking-[0.19em] text-[#173D32] transition-colors hover:text-[#A18452]"
           >
-            <span className="relative pb-1">
-              Explore all destinations
-              <span
-                aria-hidden="true"
-                className="absolute bottom-0 left-0 h-px w-full origin-left bg-[#071A33]/30 transition-transform duration-300 group-hover:scale-x-0 group-hover:bg-[#087E8B]"
-              />
-            </span>
+            View every destination
 
-            <span
-              aria-hidden="true"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-[#071A33]/15 bg-white transition-colors duration-200 group-hover:border-[#087E8B]/40 group-hover:bg-[#087E8B] group-hover:text-white"
-            >
-              <ArrowRight
-                className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
-                strokeWidth={1.7}
-              />
-            </span>
+            <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           </Link>
         </div>
       </div>

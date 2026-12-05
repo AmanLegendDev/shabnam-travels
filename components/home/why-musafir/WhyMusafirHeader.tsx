@@ -1,3 +1,4 @@
+
 export default function WhyMusafirHeader() {
   return (
     <div className="lg:sticky lg:top-28">
@@ -5,38 +6,38 @@ export default function WhyMusafirHeader() {
       <div className="mb-6 flex items-center gap-3">
         <span
           aria-hidden="true"
-          className="h-px w-10 bg-[#F59E0B]"
+          className="h-px w-10 bg-[#D0B17A]"
         />
 
-        <span className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#5CC5CE]">
-          Why The Musafir Diaries
+        <span className="text-[10px] font-semibold uppercase tracking-[0.25em] text-[#D0B17A]">
+          The Shabnam Difference
         </span>
       </div>
 
       {/* Heading */}
       <h2
-        id="why-musafir-heading"
-        className="font-serif text-4xl font-medium leading-[1.05] tracking-[-0.035em] sm:text-5xl lg:text-6xl"
+        id="why-shabnam-heading"
+        className="font-serif text-4xl font-medium leading-[1.08] tracking-[-0.04em] text-white sm:text-5xl lg:text-6xl"
       >
-        Travel should
+        More than a trip.
         <br />
-        feel{" "}
-        <span className="text-[#5CC5CE]">
-          personal.
+        <span className="italic text-[#D0B17A]">
+          A personal journey.
         </span>
       </h2>
 
       {/* Supporting copy */}
-      <p className="mt-7 max-w-lg text-base leading-7 text-white/60 sm:text-lg sm:leading-8">
-        Not just a checklist of places, but a journey shaped by the
-        landscapes, experiences and moments that make travel worth
-        remembering.
+      <p className="mt-7 max-w-lg text-sm leading-7 text-white/60 sm:text-base sm:leading-8">
+        The best journeys are not just about where you go. They are about
+        how you experience every moment along the way. We bring local
+        knowledge, thoughtful planning and personal attention to your
+        Himalayan escape.
       </p>
 
-      {/* Small brand statement */}
-      <div className="mt-10 border-l border-[#F59E0B]/60 pl-5">
-        <p className="max-w-md font-serif text-lg leading-7 text-white/85 sm:text-xl">
-          “Go somewhere beautiful. Come back with a story.”
+      {/* Brand statement */}
+      <div className="mt-10 border-l border-[#B18A50] pl-5">
+        <p className="max-w-md font-serif text-lg leading-8 text-white/90 sm:text-xl">
+          “Travel at your own pace. Discover the mountains your own way.”
         </p>
       </div>
     </div>

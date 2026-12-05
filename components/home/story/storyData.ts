@@ -1,33 +1,36 @@
+
 export const STORY = {
-  eyebrow: "The Musafir Diaries",
+  eyebrow: "The Shabnam Travels Experience",
+
   title: {
-    line1: "We don't just",
-    line2: "plan journeys.",
-    highlight: "We create stories.",
+    line1: "Every journey",
+    line2: "has a story.",
+    highlight: "Make yours unforgettable.",
   },
+
   description:
-    "Every destination has a heartbeat. We craft Himalayan experiences that connect you with people, culture, landscapes and moments you'll remember long after the journey ends.",
+    "Discover the beauty of the Himalayas through thoughtfully planned journeys. From peaceful mountain escapes to memorable experiences, Shabnam Travels helps you explore at your own pace.",
 
   image: "/images/story/story-editorial.webp",
 
   points: [
     {
-      title: "Local Knowledge",
-      text: "Authentic experiences designed with Himalayan locals.",
+      title: "Journeys Made Around You",
+      text: "Travel plans shaped around your interests, preferences and the experiences you want to enjoy.",
     },
     {
-      title: "Thoughtful Stays",
-      text: "Boutique hotels, homestays and luxury mountain retreats.",
+      title: "Discover Himalayan Beauty",
+      text: "Explore mountain destinations, scenic landscapes and the charm of Himachal Pradesh.",
     },
     {
-      title: "Curated Experiences",
-      text: "Every itinerary is handcrafted instead of mass-produced.",
+      title: "Thoughtful Travel Planning",
+      text: "From choosing your destination to planning your stay, make every part of your journey feel easier.",
     },
   ],
 
   stats: [
-    { value: "25+", label: "Destinations" },
-    { value: "120+", label: "Experiences" },
-    { value: "4.9★", label: "Guest Rating" },
+    { value: "Personal", label: "Travel Planning" },
+    { value: "Himalayan", label: "Destinations" },
+    { value: "Meaningful", label: "Experiences" },
   ],
-};
+} as const;

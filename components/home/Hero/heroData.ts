@@ -1,3 +1,4 @@
+
 import type { LucideIcon } from "lucide-react";
 import {
   Compass,
@@ -28,42 +29,42 @@ export type HeroSearchTab = {
 };
 
 export const HERO_CONTENT = {
-  eyebrow: "Explore · Experience · Belong",
+  eyebrow: "Discover the beauty of the Himalayas",
 
   title: {
-    lineOne: "Himalayan",
-    lineTwo: "Trips,",
-    highlight: "Made for You",
+    lineOne: "Find Your",
+    lineTwo: "Own Kind of",
+    highlight: "Escape.",
   },
 
   description:
-    "Discover thoughtfully curated travel packages and customised Himalayan journeys, with handpicked stays, local experiences and support from planning to travel.",
+    "From peaceful mountain retreats to unforgettable adventures, discover thoughtfully planned Himalayan journeys made around the way you love to travel.",
 
   primaryCta: {
-    label: "inquir Your Journey",
-    href: "/inquiry",
+    label: "Plan Your Journey",
+    href: "/under-development",
   },
 
   secondaryCta: {
-    label: "Book Journey",
-    href: "/booking",
+    label: "Explore Packages",
+    href: "/under-development",
   },
 
-  storyLabel: "More than travel",
+  storyLabel: "Travel deeper. Feel more. Remember forever.",
 } as const;
 
 export const HERO_STATS: HeroStat[] = [
   {
-    value: "Himalayan",
-    label: "Local Perspective",
+    value: "Local",
+    label: "Travel Perspective",
   },
   {
     value: "Curated",
-    label: "Travel Experiences",
+    label: "Mountain Journeys",
   },
   {
-    value: "Thoughtful",
-    label: "Stays & Journeys",
+    value: "Personal",
+    label: "Travel Planning",
   },
 ];
 
@@ -120,5 +121,5 @@ export const HERO_SEARCH_TABS: HeroSearchTab[] = [
 
 export const HERO_IMAGE = {
   src: "/images/hero/himalayan-hero.webp",
-  alt: "Himalayan mountain landscape at sunrise",
+  alt: "A scenic Himalayan mountain valley with a winding road, pine forests and snow-covered peaks at sunrise",
 } as const;

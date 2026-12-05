@@ -1,7 +1,10 @@
+
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+
 import TestimonialsHeader from "./TestimonialsHeader";
 import TestimonialsGrid from "./TestimonialsGrid";
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+
 export interface HomeTestimonial {
   _id: string;
   name: string;
@@ -23,51 +26,66 @@ interface TestimonialsSectionProps {
 export default function TestimonialsSection({
   testimonials,
 }: TestimonialsSectionProps) {
-  if (testimonials.length === 0) return null;
+  const visibleTestimonials = testimonials.filter(
+    (item) => item.active && item.featured
+  );
+
+  if (visibleTestimonials.length === 0) return null;
 
   return (
     <section
       id="testimonials"
       className="relative overflow-hidden bg-[#FAF9F5] py-20 sm:py-24 lg:py-32"
     >
+      {/* Background decoration */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-40 top-20 h-80 w-80 rounded-full bg-[#087E8B]/5 blur-3xl"
+        className="pointer-events-none absolute -left-48 top-20 h-[420px] w-[420px] rounded-full border border-[#183D32]/[0.05]"
       />
 
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-40 bottom-0 h-80 w-80 rounded-full bg-[#F59E0B]/5 blur-3xl"
+        className="pointer-events-none absolute -left-32 top-36 h-[280px] w-[280px] rounded-full border border-[#183D32]/[0.05]"
       />
 
-      <div className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-40 bottom-0 h-96 w-96 rounded-full bg-[#B18A50]/[0.06] blur-3xl"
+      />
+
+      <div className="relative mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+        {/* Header */}
         <TestimonialsHeader />
 
+        {/* Testimonials */}
         <div className="mt-12 sm:mt-14 lg:mt-16">
-          <TestimonialsGrid testimonials={testimonials} />
+          <TestimonialsGrid testimonials={visibleTestimonials} />
         </div>
-        <div className="mt-14 flex justify-center sm:mt-16 lg:mt-20">
-  <Link
-    href="/testimonials"
-    className="group inline-flex items-center gap-4 text-sm font-semibold tracking-[0.02em] text-[#071A33] transition-colors duration-200 hover:text-[#087E8B] focus:outline-none focus:ring-4 focus:ring-[#087E8B]/10"
-  >
-    <span className="relative pb-1">
-      View all testimonials
 
-      <span
-        aria-hidden="true"
-        className="absolute bottom-0 left-0 h-px w-full origin-left bg-[#071A33]/30 transition-transform duration-300 group-hover:scale-x-0"
-      />
-    </span>
+        {/* View all */}
+        <div className="mt-12 flex justify-center sm:mt-16">
+          <Link
+            href="/testimonials"
+            className="group inline-flex items-center gap-4 border-b border-[#B18A50] pb-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#183D32] transition-colors duration-300 hover:text-[#477B61] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#477B61]/20"
+          >
+            Discover more stories
 
-    <span className="flex h-10 w-10 items-center justify-center rounded-full border border-[#071A33]/15 bg-white transition-all duration-200 group-hover:border-[#087E8B]/40 group-hover:bg-[#087E8B] group-hover:text-white">
-      <ArrowRight
-        className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
-        strokeWidth={1.7}
-      />
-    </span>
-  </Link>
-</div>
+            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#183D32] text-white transition-all duration-300 group-hover:rotate-45 group-hover:bg-[#B18A50]">
+              <ArrowUpRight size={16} />
+            </span>
+          </Link>
+        </div>
+
+        {/* Closing editorial line */}
+        <div className="mt-16 flex items-center justify-center gap-4 sm:mt-20">
+          <span className="h-px w-10 bg-[#183D32]/15" />
+
+          <p className="font-serif text-sm italic text-[#183D32]/55 sm:text-base">
+            Your story could be the next one.
+          </p>
+
+          <span className="h-px w-10 bg-[#183D32]/15" />
+        </div>
       </div>
     </section>
   );

@@ -1,22 +1,23 @@
+
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
-const EXPLORE_LINKS = [
+const exploreLinks = [
   { label: "Destinations", href: "/destinations" },
-  { label: "Packages", href: "/packages" },
+  { label: "Travel Packages", href: "/packages" },
   { label: "Hotels & Stays", href: "/hotels" },
-  { label: "The Musafir Journal", href: "/blogs" },
+  { label: "Travel Journal", href: "/blogs" },
 ];
 
-const COMPANY_LINKS = [
-  { label: "Our Story", href: "/about" },
-  { label: "Why Musafir Diaries", href: "/about#why-musafir" },
-  { label: "FAQs", href: "/faq" },
+const journeyLinks = [
+  { label: "About Us", href: "/about" },
+  { label: "Why Shabnam Travels", href: "/#why-shabnam" },
+  { label: "Frequently Asked Questions", href: "/faq" },
   { label: "Contact Us", href: "/contact" },
   { label: "Plan Your Journey", href: "/inquiry" },
 ];
 
-function LinkColumn({
+function FooterLinkColumn({
   title,
   links,
 }: {
@@ -25,22 +26,22 @@ function LinkColumn({
 }) {
   return (
     <div>
-      <p className="mb-6 text-[10px] font-semibold uppercase tracking-[0.28em] text-[#1597C7]">
+      <p className="mb-7 text-[10px] font-semibold uppercase tracking-[0.25em] text-[#D0B17A]">
         {title}
       </p>
 
       <ul className="space-y-4">
         {links.map((link) => (
-          <li key={link.label}>
+          <li key={link.href}>
             <Link
               href={link.href}
-              className="group inline-flex items-center gap-2 text-sm text-white/65 transition-colors duration-200 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1597C7]/60"
+              className="group inline-flex items-center gap-2 text-sm text-white/55 transition-colors duration-300 hover:text-white"
             >
               <span>{link.label}</span>
 
               <ArrowUpRight
-                aria-hidden="true"
-                className="h-3.5 w-3.5 -translate-x-1 -translate-y-1 opacity-0 transition-[transform,opacity] duration-200 group-hover:translate-x-0 group-hover:translate-y-0 group-hover:opacity-100"
+                size={13}
+                className="text-[#D0B17A] opacity-0 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-100"
               />
             </Link>
           </li>
@@ -52,9 +53,16 @@ function LinkColumn({
 
 export default function FooterLinks() {
   return (
-    <div className="grid grid-cols-2 gap-10">
-      <LinkColumn title="Explore" links={EXPLORE_LINKS} />
-      <LinkColumn title="The Journey" links={COMPANY_LINKS} />
+    <div className="grid grid-cols-1 gap-10 min-[420px]:grid-cols-2 sm:gap-12">
+      <FooterLinkColumn
+        title="Explore"
+        links={exploreLinks}
+      />
+
+      <FooterLinkColumn
+        title="The Journey"
+        links={journeyLinks}
+      />
     </div>
   );
 }

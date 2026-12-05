@@ -5,6 +5,7 @@ import {
   ArrowUpRight,
   MapPin,
   Star,
+  Clock3,
 } from "lucide-react";
 
 import type { HomeDestination } from "./DestinationsSection";
@@ -29,8 +30,7 @@ export default function DestinationCard({
     destination.rating > 0 &&
     destination.reviewCount > 0;
 
-  const hasPrice =
-    destination.startingPrice > 0;
+  const hasPrice = destination.startingPrice > 0;
 
   const location = [
     destination.city,
@@ -43,17 +43,17 @@ export default function DestinationCard({
     <Link
       href={`/destinations/${destination.slug}`}
       aria-label={`Explore ${destination.name}`}
-      className="group block h-full rounded-[28px] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#087E8B]/40"
+      className="group block h-full rounded-[26px] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#A18452]/40"
     >
       <article
         className={[
-          "relative isolate h-full min-h-[390px] overflow-hidden rounded-[28px] bg-[#071A33] shadow-[0_18px_50px_rgba(7,26,51,0.12)] transition-transform duration-300 ease-out hover:-translate-y-1 motion-reduce:transform-none",
+          "relative isolate h-full min-h-[390px] overflow-hidden rounded-[26px] bg-[#173D32] shadow-[0_20px_55px_rgba(23,61,50,0.12)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_28px_65px_rgba(23,61,50,0.20)] sm:rounded-[30px]",
           featured
-            ? "sm:min-h-[520px] lg:min-h-[580px]"
-            : "sm:min-h-[420px] lg:min-h-[460px]",
+            ? "sm:min-h-[520px] lg:min-h-[570px]"
+            : "sm:min-h-[430px] lg:min-h-[470px]",
         ].join(" ")}
       >
-        {/* IMAGE */}
+        {/* Destination image */}
         {image ? (
           <Image
             src={image}
@@ -65,71 +65,68 @@ export default function DestinationCard({
                 ? "(max-width: 768px) 100vw, (max-width: 1024px) 100vw, 58vw"
                 : "(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 42vw"
             }
-            className="object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.06] motion-reduce:transform-none"
+            className="object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.07] motion-reduce:transform-none"
           />
         ) : (
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-[#0D2747]"
-          >
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_30%,rgba(21,151,199,0.22),transparent_40%)]" />
-          </div>
+            className="absolute inset-0 bg-[radial-gradient(circle_at_70%_25%,rgba(208,177,122,0.28),transparent_38%),linear-gradient(145deg,#244F40,#102D24)]"
+          />
         )}
 
-        {/* IMAGE TINT */}
+        {/* Cinematic overlay */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-[#071A33] via-[#071A33]/30 to-transparent opacity-95 transition-opacity duration-500 group-hover:opacity-100"
+          className="absolute inset-0 bg-gradient-to-t from-[#102D24] via-[#102D24]/30 to-[#102D24]/5 opacity-95 transition-opacity duration-500 group-hover:opacity-100"
         />
 
-        {/* TOP ACCENT */}
         <div
           aria-hidden="true"
-          className="absolute left-6 top-6 h-px w-10 bg-[#F59E0B] transition-[width] duration-500 group-hover:w-16"
+          className="absolute inset-0 bg-gradient-to-r from-[#102D24]/15 to-transparent"
         />
 
-        {/* DESTINATION NUMBER */}
-        <div className="absolute right-6 top-5">
-          <span className="font-serif text-sm text-white/55">
+        {/* Top information */}
+        <div className="absolute inset-x-5 top-5 flex items-center justify-between gap-3 sm:inset-x-7 sm:top-7">
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-[#102D24]/35 px-3.5 py-2 backdrop-blur-md">
+            <MapPin className="h-3 w-3 text-[#D0B17A]" />
+
+            <span className="max-w-[190px] truncate text-[9px] font-semibold uppercase tracking-[0.15em] text-white/90">
+              {location || destination.country || "Discover"}
+            </span>
+          </span>
+
+          <span className="font-serif text-sm tracking-wider text-white/70">
             {featured ? "01" : "02"}
           </span>
         </div>
 
-        {/* CONTENT */}
-        <div className="absolute inset-x-0 bottom-0 p-6 sm:p-7 lg:p-8">
-          {/* LOCATION */}
-          {location && (
-            <div className="mb-3 flex items-center gap-2 text-white/65">
-              <MapPin
-                aria-hidden="true"
-                className="h-3.5 w-3.5 text-[#1597C7]"
-              />
+        {/* Bottom content */}
+        <div className="absolute inset-x-0 bottom-0 p-5 sm:p-7 lg:p-8">
+          {/* Gold accent */}
+          <div
+            aria-hidden="true"
+            className="mb-5 h-px w-10 bg-[#D0B17A] transition-all duration-500 group-hover:w-20"
+          />
 
-              <span className="text-[10px] font-medium uppercase tracking-[0.18em]">
-                {location}
-              </span>
-            </div>
-          )}
-
-          {/* NAME */}
+          {/* Destination name */}
           <h3
             className={[
-              "font-serif leading-[0.95] tracking-[-0.025em] text-white",
+              "max-w-[600px] font-serif font-medium leading-[0.95] tracking-[-0.035em] text-white",
               featured
-                ? "text-4xl sm:text-5xl lg:text-6xl"
-                : "text-3xl sm:text-4xl",
+                ? "text-[42px] sm:text-6xl lg:text-[68px]"
+                : "text-[36px] sm:text-5xl",
             ].join(" ")}
           >
             {destination.name}
           </h3>
 
-          {/* DESCRIPTION */}
+          {/* Description */}
           {destination.shortDescription && (
             <p
               className={[
-                "mt-4 max-w-xl leading-6 text-white/70",
+                "mt-4 max-w-xl leading-6 text-white/75",
                 featured
-                  ? "text-sm sm:text-base"
+                  ? "text-sm sm:text-base sm:leading-7"
                   : "line-clamp-2 text-sm",
               ].join(" ")}
             >
@@ -137,28 +134,32 @@ export default function DestinationCard({
             </p>
           )}
 
-          {/* META + CTA */}
-          <div className="mt-6 flex items-end justify-between gap-5 border-t border-white/15 pt-5">
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+          {/* Destination metadata */}
+          <div className="mt-6 flex items-end justify-between gap-4 border-t border-white/20 pt-5">
+            <div className="flex min-w-0 flex-wrap items-center gap-x-5 gap-y-3">
               {destination.duration && (
-                <div>
-                  <p className="text-[9px] uppercase tracking-[0.18em] text-white/45">
-                    Duration
-                  </p>
+                <div className="flex items-center gap-2">
+                  <Clock3 className="h-3.5 w-3.5 text-[#D0B17A]" />
 
-                  <p className="mt-1 text-xs font-medium text-white/85">
-                    {destination.duration}
-                  </p>
+                  <div>
+                    <p className="text-[8px] uppercase tracking-[0.15em] text-white/50">
+                      Duration
+                    </p>
+
+                    <p className="mt-0.5 text-xs font-medium text-white">
+                      {destination.duration}
+                    </p>
+                  </div>
                 </div>
               )}
 
               {hasPrice && (
                 <div>
-                  <p className="text-[9px] uppercase tracking-[0.18em] text-white/45">
+                  <p className="text-[8px] uppercase tracking-[0.15em] text-white/50">
                     Starting from
                   </p>
 
-                  <p className="mt-1 text-xs font-semibold text-white">
+                  <p className="mt-0.5 text-xs font-semibold text-white">
                     ₹{destination.startingPrice.toLocaleString("en-IN")}
                   </p>
                 </div>
@@ -166,36 +167,33 @@ export default function DestinationCard({
 
               {hasRating && (
                 <div className="flex items-center gap-1.5">
-                  <Star
-                    aria-hidden="true"
-                    className="h-3.5 w-3.5 fill-[#F59E0B] text-[#F59E0B]"
-                  />
+                  <Star className="h-3.5 w-3.5 fill-[#D0B17A] text-[#D0B17A]" />
 
                   <span className="text-xs font-semibold text-white">
                     {destination.rating.toFixed(1)}
                   </span>
 
-                  <span className="text-[10px] text-white/45">
+                  <span className="text-[10px] text-white/55">
                     ({destination.reviewCount})
                   </span>
                 </div>
               )}
             </div>
 
-            {/* ARROW */}
+            {/* Explore arrow */}
             <span
               aria-hidden="true"
-              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#FAF9F5] text-[#071A33] transition-colors duration-300 group-hover:bg-[#087E8B] group-hover:text-white"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#FAF8F2] text-[#173D32] transition-all duration-300 group-hover:rotate-45 group-hover:bg-[#D0B17A]"
             >
-              <ArrowUpRight className="h-5 w-5 transition-transform duration-300 group-hover:rotate-45" />
+              <ArrowUpRight className="h-5 w-5" />
             </span>
           </div>
         </div>
 
-        {/* HOVER BORDER */}
+        {/* Subtle border */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 rounded-[28px] border border-white/0 transition-colors duration-500 group-hover:border-white/20"
+          className="pointer-events-none absolute inset-0 rounded-[26px] border border-white/0 transition-colors duration-500 group-hover:border-white/25 sm:rounded-[30px]"
         />
       </article>
     </Link>

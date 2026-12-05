@@ -1,3 +1,4 @@
+
 import FeaturedPackageCard from "./FeaturedPackageCard";
 
 export interface HomePackage {
@@ -56,16 +57,17 @@ export default function FeaturedPackagesGrid({
 
   return (
     <div className="grid gap-5 lg:grid-cols-12 lg:gap-6">
-      {/* Featured package */}
+      {/* Featured journey */}
       <div className="lg:col-span-7">
         <FeaturedPackageCard
           packageData={featuredPackage}
           featured
+          priority
           position={1}
         />
       </div>
 
-      {/* Secondary packages */}
+      {/* Supporting journeys */}
       {secondaryPackages.length > 0 && (
         <div className="grid gap-5 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1 lg:gap-6">
           {secondaryPackages.map((pkg, index) => (

@@ -1,3 +1,4 @@
+
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
@@ -5,71 +6,78 @@ import { ArrowUpRight } from "lucide-react";
 export default function FooterBrand() {
   return (
     <div className="max-w-md">
-      {/* Logo + Brand */}
+      {/* Brand identity */}
       <Link
         href="/"
         className="group inline-flex items-center gap-4"
-        aria-label="The Musafir Diaries home"
+        aria-label="Shabnam Travels home"
       >
-        <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-white p-2.5">
+        <div className="flex h-[68px] w-[68px] shrink-0 items-center justify-center rounded-full bg-[#FAF9F5] p-2.5">
           <Image
             src="/logo.png"
-            alt="The Musafir Diaries"
+            alt="Shabnam Travels"
             width={64}
             height={64}
             sizes="64px"
-            className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.04]"
+            className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
           />
         </div>
 
         <div className="flex flex-col">
-          <span className="font-serif text-[21px] font-medium leading-none tracking-[-0.025em] text-white">
-            The Musafir
+          <span className="font-serif text-[23px] font-medium leading-none tracking-[-0.035em] text-white">
+            Shabnam
           </span>
 
-          <span className="mt-1 font-serif text-[21px] font-medium leading-none tracking-[-0.025em] text-[#8ED9DF]">
-            Diaries
+          <span className="mt-1 font-serif text-[23px] font-medium leading-none tracking-[-0.035em] text-[#D0B17A]">
+            Travels
           </span>
 
-          <span className="mt-2 text-[8px] font-medium uppercase tracking-[0.28em] text-white/50">
-            Explore · Experience · Belong
+          <span className="mt-2 text-[8px] font-medium uppercase tracking-[0.25em] text-white/45">
+            Discover · Experience · Remember
           </span>
         </div>
       </Link>
 
-      {/* Statement */}
-      <p className="mt-8 text-lg leading-8 text-white/65">
-        Thoughtfully crafted journeys through the Himalayas,
-        beautiful stays and experiences that become part of
-        your story.
+      {/* Brand description */}
+      <p className="mt-8 max-w-sm text-sm leading-7 text-white/60 sm:text-base sm:leading-8">
+        Discover the beauty of the Himalayas through thoughtfully
+        planned journeys, beautiful destinations and experiences
+        worth remembering.
       </p>
 
-      {/* Quote */}
-      <div className="mt-8 border-l border-[#F59E0B] pl-5">
+      {/* Brand statement */}
+      <div className="mt-8 border-l border-[#B18A50] pl-5">
         <p className="font-serif text-xl italic leading-8 text-white/85">
-          “Go somewhere beautiful. Come back with a story.”
+          “Find your mountains. Discover your story.”
         </p>
       </div>
 
-      {/* Socials / CTA */}
-      <div className="mt-9 flex items-center gap-3">
+      {/* WhatsApp and inquiry */}
+      <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
         <Link
-          href="https://www.instagram.com/the_musafirdiaries2026?xtok=cjdpdTF1a3J1azF3"
+          href="https://wa.me/918580950572?text=Hello%20Shabnam%20Travels%2C%20I%27d%20like%20to%20plan%20a%20trip."
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Instagram"
-          className="group flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.03] text-xs font-semibold text-white/65 transition-[color,background-color,border-color] duration-200 hover:border-[#1597C7]/50 hover:bg-[#1597C7]/10 hover:text-[#1597C7]"
+          className="group inline-flex items-center gap-2 text-sm font-medium text-white/75 transition-colors duration-300 hover:text-[#D0B17A]"
         >
-          IG
+          WhatsApp us
+
+          <ArrowUpRight
+            size={16}
+            className="text-[#D0B17A] transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+          />
         </Link>
 
         <Link
           href="/inquiry"
-          className="group ml-2 inline-flex items-center gap-2 text-sm font-medium text-white/65 transition-colors duration-200 hover:text-white"
+          className="group inline-flex items-center gap-2 text-sm font-medium text-white/55 transition-colors duration-300 hover:text-white"
         >
-          Start a conversation
+          Plan a journey
 
-          <ArrowUpRight className="h-4 w-4 text-[#F59E0B] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          <ArrowUpRight
+            size={16}
+            className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+          />
         </Link>
       </div>
     </div>

@@ -1,3 +1,4 @@
+
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -73,10 +74,10 @@ function FeaturedJournalCard({
   const date = formatDate(post.publishedAt || post.createdAt);
 
   return (
-    <article className="group relative min-h-[500px] overflow-hidden bg-[#071A33] sm:min-h-[560px] lg:min-h-[620px]">
+    <article className="group relative min-h-[510px] overflow-hidden bg-[#183D32] sm:min-h-[570px] lg:min-h-[650px]">
       <Link
         href={`/blogs/${post.slug}`}
-        className="absolute inset-0 focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[#F59E0B]"
+        className="absolute inset-0 focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[#D0B17A]"
         aria-label={`Read ${post.title}`}
       >
         <JournalImage
@@ -84,10 +85,10 @@ function FeaturedJournalCard({
           sizes="(max-width: 1023px) 100vw, 58vw"
         />
 
-        {/* Cinematic overlay */}
+        {/* Cinematic overlays */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-[#071A33] via-[#071A33]/35 to-transparent"
+          className="absolute inset-0 bg-gradient-to-t from-[#102D24] via-[#183D32]/40 to-transparent"
         />
 
         <div
@@ -97,17 +98,17 @@ function FeaturedJournalCard({
 
         {/* Featured badge */}
         <div className="absolute left-5 top-5 sm:left-7 sm:top-7">
-          <span className="inline-flex border border-white/25 bg-[#071A33]/40 px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-white backdrop-blur-md">
-            Featured Story
+          <span className="inline-flex items-center gap-2 border border-white/25 bg-[#183D32]/45 px-3 py-2 text-[9px] font-semibold uppercase tracking-[0.2em] text-white backdrop-blur-md">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#D0B17A]" />
+            Editor&apos;s Pick
           </span>
         </div>
 
-        {/* Content */}
+        {/* Featured content */}
         <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8 lg:p-10">
-          {/* Meta */}
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-white/80">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[10px] font-semibold uppercase tracking-[0.15em] text-white/75">
             {post.category?.name && (
-              <span className="text-[#F59E0B]">
+              <span className="text-[#D0B17A]">
                 {post.category.name}
               </span>
             )}
@@ -115,9 +116,7 @@ function FeaturedJournalCard({
             {date && (
               <>
                 {post.category?.name && (
-                  <span aria-hidden="true" className="text-white/60">
-                    •
-                  </span>
+                  <span aria-hidden="true">·</span>
                 )}
 
                 <span className="inline-flex items-center gap-1.5">
@@ -129,9 +128,7 @@ function FeaturedJournalCard({
 
             {typeof post.readTime === "number" && post.readTime > 0 && (
               <>
-                <span aria-hidden="true" className="text-white/60">
-                  •
-                </span>
+                <span aria-hidden="true">·</span>
 
                 <span className="inline-flex items-center gap-1.5">
                   <Clock3 size={12} aria-hidden="true" />
@@ -141,25 +138,22 @@ function FeaturedJournalCard({
             )}
           </div>
 
-          {/* Title */}
-          <h3 className="mt-4 max-w-2xl font-serif text-3xl font-medium leading-[1.05] tracking-[-0.025em] text-white sm:text-4xl lg:text-5xl">
+          <h3 className="mt-4 max-w-2xl font-serif text-3xl font-medium leading-[1.06] tracking-[-0.03em] text-white sm:text-4xl lg:text-5xl">
             {post.title}
           </h3>
 
-          {/* Excerpt */}
           {post.excerpt && (
-            <p className="mt-4 max-w-xl text-sm leading-6 text-white/80 sm:text-base">
+            <p className="mt-4 line-clamp-3 max-w-xl text-sm leading-7 text-white/75 sm:text-base">
               {post.excerpt}
             </p>
           )}
 
-          {/* Bottom CTA */}
           <div className="mt-7 flex items-center justify-between border-t border-white/20 pt-5">
-            <span className="text-xs font-medium uppercase tracking-[0.18em] text-white/80">
-              Read story
+            <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-white/80">
+              Discover the story
             </span>
 
-            <span className="flex h-11 w-11 items-center justify-center rounded-full border border-white/30 text-white transition-all duration-300 group-hover:border-[#F59E0B] group-hover:bg-[#F59E0B] group-hover:text-[#071A33]">
+            <span className="flex h-11 w-11 items-center justify-center rounded-full border border-white/35 text-white transition-all duration-300 group-hover:border-[#D0B17A] group-hover:bg-[#D0B17A] group-hover:text-[#183D32]">
               <ArrowUpRight
                 size={18}
                 strokeWidth={1.7}
@@ -184,14 +178,14 @@ function SecondaryJournalCard({
   const date = formatDate(post.publishedAt || post.createdAt);
 
   return (
-    <article className="group overflow-hidden border border-[#071A33]/10 bg-white">
+    <article className="group overflow-hidden border border-[#183D32]/10 bg-white transition-all duration-500 hover:border-[#B18A50]/40 hover:shadow-[0_15px_45px_rgba(24,61,50,0.07)]">
       <Link
         href={`/blogs/${post.slug}`}
-        className="block focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[#087E8B]"
+        className="block focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[#B18A50]"
         aria-label={`Read ${post.title}`}
       >
         {/* Image */}
-        <div className="relative aspect-[16/8] overflow-hidden bg-[#071A33]">
+        <div className="relative aspect-[16/8] overflow-hidden bg-[#183D32]">
           <JournalImage
             post={post}
             sizes="(max-width: 1023px) 100vw, 42vw"
@@ -199,12 +193,12 @@ function SecondaryJournalCard({
 
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-[#071A33]/55 to-transparent"
+            className="absolute inset-0 bg-gradient-to-t from-[#183D32]/45 to-transparent"
           />
 
           <span
             aria-hidden="true"
-            className="absolute right-5 top-5 font-serif text-3xl font-light text-white/60"
+            className="absolute right-5 top-4 font-serif text-3xl font-light text-white/75"
           >
             {number}
           </span>
@@ -212,10 +206,9 @@ function SecondaryJournalCard({
 
         {/* Content */}
         <div className="p-5 sm:p-6">
-          {/* Meta */}
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-[10px] font-semibold uppercase tracking-[0.16em]">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-[10px] font-semibold uppercase tracking-[0.15em]">
             {post.category?.name && (
-              <span className="text-[#087E8B]">
+              <span className="text-[#477B61]">
                 {post.category.name}
               </span>
             )}
@@ -223,25 +216,24 @@ function SecondaryJournalCard({
             {date && (
               <>
                 {post.category?.name && (
-                  <span aria-hidden="true" className="text-[#071A33]/40">
-                    •
+                  <span aria-hidden="true" className="text-[#183D32]/35">
+                    ·
                   </span>
                 )}
 
-                <span className="text-[#071A33]/65">
+                <span className="text-[#183D32]/55">
                   {date}
                 </span>
               </>
             )}
           </div>
 
-          {/* Title + arrow */}
-          <div className="mt-3 flex items-start justify-between gap-5">
-            <h3 className="font-serif text-2xl font-medium leading-tight tracking-[-0.02em] text-[#071A33] transition-colors duration-300 group-hover:text-[#087E8B] sm:text-[27px]">
+          <div className="mt-3 flex items-start justify-between gap-4">
+            <h3 className="font-serif text-2xl font-medium leading-tight tracking-[-0.025em] text-[#183D32] transition-colors duration-300 group-hover:text-[#477B61] sm:text-[26px]">
               {post.title}
             </h3>
 
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#071A33]/10 text-[#071A33] transition-all duration-300 group-hover:border-[#087E8B] group-hover:bg-[#087E8B] group-hover:text-white">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#183D32]/15 text-[#183D32] transition-all duration-300 group-hover:border-[#183D32] group-hover:bg-[#183D32] group-hover:text-white">
               <ArrowUpRight
                 size={15}
                 strokeWidth={1.7}
@@ -251,16 +243,14 @@ function SecondaryJournalCard({
             </span>
           </div>
 
-          {/* Excerpt */}
           {post.excerpt && (
-            <p className="mt-3 line-clamp-2 text-sm leading-6 text-[#071A33]/70">
+            <p className="mt-3 line-clamp-2 text-sm leading-6 text-[#183D32]/65">
               {post.excerpt}
             </p>
           )}
 
-          {/* Reading info */}
           {typeof post.readTime === "number" && post.readTime > 0 && (
-            <div className="mt-5 flex items-center gap-1.5 border-t border-[#071A33]/10 pt-4 text-[11px] font-medium uppercase tracking-[0.12em] text-[#071A33]/65">
+            <div className="mt-5 flex items-center gap-1.5 border-t border-[#183D32]/10 pt-4 text-[10px] font-medium uppercase tracking-[0.13em] text-[#183D32]/55">
               <Clock3 size={12} aria-hidden="true" />
               {post.readTime} min read
             </div>
@@ -282,12 +272,10 @@ export default function JournalGrid({ posts }: JournalGridProps) {
 
   return (
     <div className="grid gap-5 lg:grid-cols-12 lg:gap-6">
-      {/* Featured story */}
       <div className="lg:col-span-7">
         <FeaturedJournalCard post={featuredPost} />
       </div>
 
-      {/* Secondary stories */}
       {secondaryPosts.length > 0 && (
         <div className="flex flex-col gap-5 lg:col-span-5 lg:gap-6">
           {secondaryPosts.map((post, index) => (

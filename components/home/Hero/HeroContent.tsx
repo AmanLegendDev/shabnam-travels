@@ -1,140 +1,131 @@
+
+"use client";
+
 import Link from "next/link";
+import { motion } from "framer-motion";
 import {
   ArrowUpRight,
-  CalendarCheck,
-  Sparkles,
+  Compass,
+  MoveRight,
 } from "lucide-react";
 
-import {
-  HERO_CONTENT,
-  HERO_STATS,
-} from "./heroData";
+import { HERO_CONTENT, HERO_STATS } from "./heroData";
 
 export default function HeroContent() {
   return (
-    <div className="max-w-3xl">
+    <motion.div
+      initial={{ opacity: 0, y: 28 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{
+        duration: 0.85,
+        ease: [0.22, 1, 0.36, 1],
+      }}
+      className="w-full max-w-[790px]"
+    >
       {/* Eyebrow */}
-      <div className="mb-7 flex items-center gap-4">
-        <span className="h-px w-10 bg-[#F59E0B]" />
+      <div className="mb-7 flex items-center gap-3 sm:mb-9">
+        <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[#D0B17A]/40 bg-[#D0B17A]/10">
+          <Compass className="h-4 w-4 text-[#D0B17A]" />
+        </span>
 
-        <span className="text-[10px] font-semibold uppercase tracking-[0.32em] text-white/75 sm:text-xs">
+        <span className="text-[9px] font-bold uppercase tracking-[0.28em] text-white/80 sm:text-[11px] sm:tracking-[0.34em]">
           {HERO_CONTENT.eyebrow}
         </span>
+
+        <span className="h-px w-9 bg-[#D0B17A]/70 sm:w-14" />
       </div>
 
-      {/* Main heading */}
+      {/* Editorial heading */}
       <h1
         id="hero-heading"
-        className="font-serif text-[clamp(3.6rem,7vw,7.8rem)] font-medium leading-[0.84] tracking-[-0.055em] text-[#FAF9F5]"
+        className="max-w-[780px] font-serif text-[clamp(3.45rem,8.2vw,7.4rem)] font-medium leading-[0.91] tracking-[-0.065em] text-[#FAF8F2]"
       >
         {HERO_CONTENT.title.lineOne}
         <br />
+
         {HERO_CONTENT.title.lineTwo}
         <br />
 
-        <span className="relative inline-block text-[#1597C7]">
+        <span className="relative inline-block text-[#D0B17A]">
           {HERO_CONTENT.title.highlight}
 
           <svg
             aria-hidden="true"
-            viewBox="0 0 300 18"
-            className="absolute -bottom-3 left-0 w-[82%]"
+            viewBox="0 0 420 20"
+            preserveAspectRatio="none"
+            className="absolute -bottom-3 left-0 h-3 w-[88%] sm:-bottom-4 sm:h-4"
           >
             <path
-              d="M3 12C65 3 170 4 294 10"
+              d="M3 14C105 2 265 3 416 11"
               fill="none"
-              stroke="#F59E0B"
-              strokeWidth="3"
+              stroke="#D0B17A"
+              strokeWidth="2.5"
               strokeLinecap="round"
             />
           </svg>
         </span>
       </h1>
 
-      {/* Description — visible immediately */}
-      <p className="mt-9 max-w-xl text-base leading-7 text-white/75 sm:text-lg sm:leading-8">
+      {/* Description */}
+      <p className="mt-8 max-w-[550px] text-[14px] leading-7 text-white/75 sm:mt-10 sm:text-[16px] sm:leading-8">
         {HERO_CONTENT.description}
       </p>
 
       {/* Actions */}
-      <div className="mt-9 flex flex-wrap items-center gap-4">
+      <div className="mt-8 flex flex-wrap items-center gap-3 sm:mt-10 sm:gap-4">
         <Link
           href={HERO_CONTENT.primaryCta.href}
-          className="group inline-flex items-center gap-3 rounded-full bg-[#FAF9F5] px-6 py-3.5 text-sm font-bold text-[#071A33] transition-all duration-300 hover:bg-white hover:shadow-[0_15px_45px_rgba(250,249,245,0.18)]"
+          className="group inline-flex min-h-[54px] items-center gap-4 rounded-full bg-[#D0B17A] py-2 pl-6 pr-2 text-[12px] font-bold text-[#173D32] shadow-[0_12px_35px_rgba(0,0,0,0.16)] transition-all duration-300 hover:-translate-y-1 hover:bg-[#E1C493] hover:shadow-[0_16px_40px_rgba(0,0,0,0.22)] sm:text-[13px]"
         >
           {HERO_CONTENT.primaryCta.label}
 
-          <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#071A33] text-white transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
-            <ArrowUpRight className="h-3.5 w-3.5" />
+          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#173D32] text-white transition-transform duration-300 group-hover:rotate-45">
+            <ArrowUpRight className="h-[18px] w-[18px]" />
           </span>
         </Link>
 
         <Link
           href={HERO_CONTENT.secondaryCta.href}
-          className="group inline-flex items-center gap-3 rounded-full border border-white/25 bg-white/10 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-md transition-all duration-300 hover:border-white/40 hover:bg-white/15"
+          className="group inline-flex min-h-[54px] items-center gap-3 rounded-full border border-white/35 bg-white/[0.07] px-5 text-[12px] font-semibold text-white backdrop-blur-md transition-all duration-300 hover:border-[#D0B17A]/70 hover:bg-white/[0.13] sm:px-6 sm:text-[13px]"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#1597C7]">
-            <CalendarCheck className="ml-0.5 h-3.5 w-3.5 fill-white" />
-          </span>
-
           {HERO_CONTENT.secondaryCta.label}
+
+          <MoveRight className="h-4 w-4 text-[#D0B17A] transition-transform duration-300 group-hover:translate-x-1" />
         </Link>
       </div>
 
-      {/* Trust stats */}
-      <div className="mt-12 flex flex-wrap items-center gap-x-7 gap-y-5 sm:gap-x-10">
+      {/* Editorial proof points */}
+      <div className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-4 border-t border-white/20 pt-6 sm:mt-12 sm:gap-x-10 sm:pt-7">
         {HERO_STATS.map((stat, index) => (
-          <div
-            key={stat.label}
-            className="flex items-center gap-x-7 sm:gap-x-10"
-          >
-            <Stat value={stat.value} label={stat.label} />
+          <div key={stat.label} className="flex items-center gap-7 sm:gap-10">
+            <div>
+              <p className="font-serif text-[17px] text-[#D0B17A] sm:text-xl">
+                {stat.value}
+              </p>
 
-            {index < HERO_STATS.length - 1 && <Divider />}
+              <p className="mt-1 text-[8px] font-semibold uppercase tracking-[0.17em] text-white/55 sm:text-[9px]">
+                {stat.label}
+              </p>
+            </div>
+
+            {index < HERO_STATS.length - 1 && (
+              <span
+                aria-hidden="true"
+                className="h-8 w-px bg-white/20"
+              />
+            )}
           </div>
         ))}
       </div>
 
-      {/* Story mark */}
-      <div className="mt-9 hidden items-center gap-2 text-white/45 sm:flex">
-        <Sparkles
-          aria-hidden="true"
-          className="h-3.5 w-3.5 text-[#F59E0B]"
-        />
+      {/* Small brand signature */}
+      <div className="mt-7 hidden items-center gap-2 text-white/45 sm:flex">
+        <span className="h-1 w-1 rounded-full bg-[#D0B17A]" />
 
-        <span className="text-[10px] uppercase tracking-[0.22em]">
+        <span className="text-[9px] font-medium uppercase tracking-[0.25em]">
           {HERO_CONTENT.storyLabel}
         </span>
       </div>
-    </div>
-  );
-}
-
-function Stat({
-  value,
-  label,
-}: {
-  value: string;
-  label: string;
-}) {
-  return (
-    <div>
-      <p className="font-serif text-xl text-white sm:text-2xl">
-        {value}
-      </p>
-
-      <p className="mt-1 text-[10px] uppercase tracking-[0.16em] text-white/50">
-        {label}
-      </p>
-    </div>
-  );
-}
-
-function Divider() {
-  return (
-    <span
-      aria-hidden="true"
-      className="hidden h-10 w-px bg-white/20 sm:block"
-    />
+    </motion.div>
   );
 }

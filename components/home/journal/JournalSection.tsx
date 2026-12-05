@@ -1,3 +1,4 @@
+
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
@@ -22,47 +23,47 @@ export default function JournalSection({
       {/* Ambient background details */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-40 top-20 h-80 w-80 rounded-full bg-[#087E8B]/5 blur-3xl"
+        className="pointer-events-none absolute -left-40 top-20 h-80 w-80 rounded-full bg-[#477B61]/[0.06] blur-3xl"
       />
 
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-40 bottom-0 h-96 w-96 rounded-full bg-[#F59E0B]/5 blur-3xl"
+        className="pointer-events-none absolute -right-40 bottom-0 h-96 w-96 rounded-full bg-[#B18A50]/[0.07] blur-3xl"
       />
 
       {/* Editorial divider */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-[#071A33]/10"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-[#183D32]/10"
       />
 
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         <JournalHeader />
 
-        {/* Journal Grid */}
+        {/* Journal grid */}
         <div className="mt-12 sm:mt-14 lg:mt-16">
           <JournalGrid posts={posts} />
         </div>
 
-        {/* Journal CTA */}
+        {/* Bottom CTA */}
         <div className="mt-14 flex justify-center sm:mt-16 lg:mt-20">
           <Link
             href="/blogs"
-            className="group inline-flex items-center gap-4 text-sm font-semibold tracking-[0.02em] text-[#071A33] transition-colors duration-200 hover:text-[#087E8B] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#087E8B]"
+            className="group inline-flex items-center gap-4 text-sm font-semibold tracking-[0.02em] text-[#183D32] transition-colors duration-300 hover:text-[#477B61] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B18A50]"
           >
             <span className="relative pb-1">
               Explore all stories
 
               <span
                 aria-hidden="true"
-                className="absolute bottom-0 left-0 h-px w-full origin-left bg-[#071A33]/30 transition-transform duration-300 group-hover:scale-x-0"
+                className="absolute bottom-0 left-0 h-px w-full origin-left bg-[#B18A50] transition-transform duration-300 group-hover:scale-x-0"
               />
             </span>
 
-            <span className="flex h-10 w-10 items-center justify-center rounded-full border border-[#071A33]/15 bg-white transition-all duration-200 group-hover:border-[#087E8B]/40 group-hover:bg-[#087E8B] group-hover:text-white">
+            <span className="flex h-10 w-10 items-center justify-center rounded-full border border-[#183D32]/15 bg-white transition-all duration-300 group-hover:border-[#183D32] group-hover:bg-[#183D32] group-hover:text-white">
               <ArrowRight
                 aria-hidden="true"
-                className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
                 strokeWidth={1.7}
               />
             </span>

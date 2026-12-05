@@ -1,199 +1,106 @@
-"use client";
 
 import Link from "next/link";
-import { motion } from "framer-motion";
 import {
   ArrowLeft,
-  ArrowUpRight,
+  ArrowRight,
   Compass,
   Construction,
+  MapPin,
+  MessageCircle,
+  Sparkles,
 } from "lucide-react";
 
 export default function UnderDevelopmentPage() {
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#071A33] text-[#FAF9F5]">
-      {/* Background Image */}
-      <div className="absolute inset-0">
-        <img
-          src="/images/home/hero/himalayan-hero.webp"
-          alt=""
-          aria-hidden="true"
-          className="h-full w-full object-cover object-center"
-        />
-      </div>
+    <main className="relative flex min-h-[85vh] items-center justify-center overflow-hidden bg-[#faf9f6] px-5 py-20">
+      {/* Background decoration */}
+      <div className="pointer-events-none absolute -left-32 top-10 h-80 w-80 rounded-full bg-amber-100/50 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-32 -right-20 h-96 w-96 rounded-full bg-orange-100/50 blur-3xl" />
 
-      {/* Cinematic Overlay */}
-      <div className="absolute inset-0 bg-[#071A33]/85" />
+      <div className="relative mx-auto w-full max-w-3xl text-center">
+        {/* Brand label */}
+        <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-amber-200 bg-white/80 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-amber-800 shadow-sm">
+          <Sparkles size={14} />
+          Shabnam Travels
+        </div>
 
-      <div className="absolute inset-0 bg-gradient-to-r from-[#071A33] via-[#071A33]/85 to-[#071A33]/55" />
-
-      {/* Atmospheric Glow */}
-      <div className="pointer-events-none absolute -left-40 top-20 h-96 w-96 rounded-full bg-[#1597C7]/10 blur-[140px]" />
-
-      <div className="pointer-events-none absolute -right-32 bottom-10 h-96 w-96 rounded-full bg-[#F59E0B]/10 blur-[140px]" />
-
-      {/* Decorative Lines */}
-      <div className="pointer-events-none absolute left-0 top-1/3 h-px w-32 bg-white/15" />
-      <div className="pointer-events-none absolute bottom-32 right-0 h-px w-40 bg-white/10" />
-
-      {/* Content */}
-      <div className="relative z-10 flex min-h-screen flex-col">
-        {/* Header */}
-        <header className="flex items-center justify-between px-6 py-6 sm:px-10 lg:px-14">
-          <Link
-            href="/"
-            aria-label="The Musafir Diaries home"
-            className="group flex items-center gap-3"
-          >
-            <div className="relative h-11 w-11 shrink-0">
-              <img
-                src="/logo.png"
-                alt="The Musafir Diaries"
-                className="h-full w-full object-contain"
-              />
-            </div>
-
-            <span className="flex flex-col font-serif leading-[0.9]">
-              <span className="text-[15px] font-bold text-white">
-                The Musafir
-              </span>
-
-              <span className="mt-1 text-[15px] font-bold text-[#087E8B]">
-                Diaries
-              </span>
-            </span>
-          </Link>
-
-          <span className="hidden text-[9px] font-medium uppercase tracking-[0.3em] text-white/40 sm:block">
-            Himalayan Travel Stories
-          </span>
-        </header>
-
-        {/* Main */}
-        <div className="flex flex-1 items-center px-6 pb-24 pt-12 sm:px-10 lg:px-14">
-          <div className="mx-auto w-full max-w-[1400px]">
-            <div className="max-w-4xl">
-              {/* Eyebrow */}
-              <motion.div
-                initial={{ opacity: 0, y: 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7 }}
-                className="mb-7 flex items-center gap-4"
-              >
-                <span className="h-px w-10 bg-[#F59E0B]" />
-
-                <span className="text-[10px] font-semibold uppercase tracking-[0.3em] text-white/65 sm:text-xs">
-                  A new chapter is coming
-                </span>
-              </motion.div>
-
-              {/* Heading */}
-              <motion.h1
-                initial={{ opacity: 0, y: 35 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{
-                  delay: 0.1,
-                  duration: 0.9,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-                className="max-w-4xl font-serif text-[clamp(3.5rem,8vw,8rem)] font-medium leading-[0.86] tracking-[-0.055em]"
-              >
-                This journey
-                <br />
-                is still being
-                <br />
-                <span className="text-[#1597C7]">written.</span>
-              </motion.h1>
-
-              {/* Description */}
-              <motion.p
-                initial={{ opacity: 0, y: 25 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{
-                  delay: 0.3,
-                  duration: 0.7,
-                }}
-                className="mt-8 max-w-xl text-base leading-7 text-white/65 sm:text-lg sm:leading-8"
-              >
-                We're carefully crafting this part of The Musafir Diaries.
-                New places, new experiences and new stories are on their way.
-              </motion.p>
-
-              {/* Actions */}
-              <motion.div
-                initial={{ opacity: 0, y: 25 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{
-                  delay: 0.45,
-                  duration: 0.7,
-                }}
-                className="mt-9 flex flex-wrap gap-4"
-              >
-                <Link
-                  href="/"
-                  className="group inline-flex items-center gap-3 rounded-full bg-[#FAF9F5] px-6 py-3.5 text-sm font-bold text-[#071A33] transition-all duration-300 hover:bg-white hover:shadow-[0_15px_45px_rgba(250,249,245,0.16)]"
-                >
-                  <ArrowLeft className="h-4 w-4 transition-transform duration-300 group-hover:-translate-x-1" />
-
-                  Back Home
-                </Link>
-
-                <Link
-                  href="/"
-                  className="group inline-flex items-center gap-3 rounded-full border border-white/20 bg-white/10 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-md transition-all duration-300 hover:border-white/35 hover:bg-white/15"
-                >
-                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#087E8B]">
-                    <Compass className="h-3.5 w-3.5" />
-                  </span>
-
-                  Explore The Diaries
-
-                  <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                </Link>
-              </motion.div>
-            </div>
-
-            {/* Bottom Editorial Note */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{
-                delay: 0.8,
-                duration: 0.8,
-              }}
-              className="mt-20 flex flex-col gap-8 border-t border-white/10 pt-7 sm:flex-row sm:items-end sm:justify-between"
-            >
-              <div className="flex items-center gap-4">
-                <div className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/5">
-                  <Construction className="h-4 w-4 text-[#F59E0B]" />
-                </div>
-
-                <div>
-                  <p className="text-[9px] font-semibold uppercase tracking-[0.25em] text-white/40">
-                    Currently crafting
-                  </p>
-
-                  <p className="mt-1 font-serif text-lg text-white/80">
-                    Something worth the journey.
-                  </p>
-                </div>
-              </div>
-
-              <div className="text-left sm:text-right">
-                <p className="text-[9px] uppercase tracking-[0.25em] text-white/35">
-                  The Musafir Diaries
-                </p>
-
-                <p className="mt-1 text-xs text-white/45">
-                  Himachal Pradesh · India
-                </p>
-              </div>
-            </motion.div>
+        {/* Illustration */}
+        <div className="relative mx-auto mb-9 flex h-40 w-40 items-center justify-center rounded-full border border-amber-200/70 bg-white shadow-[0_15px_60px_rgba(120,80,20,0.08)]">
+          <div className="absolute inset-3 rounded-full border border-dashed border-amber-300" />
+          <div className="flex h-24 w-24 items-center justify-center rounded-full bg-amber-50">
+            <Construction
+              size={48}
+              strokeWidth={1.3}
+              className="text-amber-700"
+            />
+          </div>
+          <div className="absolute -right-1 top-5 flex h-10 w-10 items-center justify-center rounded-full bg-[#183b35] text-white shadow-lg">
+            <Compass size={19} />
           </div>
         </div>
 
-        {/* Bottom Accent */}
-        <div className="h-1 w-full bg-gradient-to-r from-[#087E8B] via-[#1597C7] to-[#F59E0B]" />
+        {/* Content */}
+        <p className="mb-4 text-sm font-bold uppercase tracking-[0.25em] text-amber-700">
+          Something wonderful is coming
+        </p>
+
+        <h1 className="text-4xl font-bold leading-tight tracking-tight text-[#183b35] sm:text-6xl">
+          We're Working
+          <br />
+          <span className="font-serif italic font-medium text-amber-700">
+            Behind the Scenes.
+          </span>
+        </h1>
+
+        <p className="mx-auto mt-7 max-w-xl text-base leading-8 text-gray-600 sm:text-lg">
+          We're crafting something special for your next journey.
+          This page is currently under development, but our passion
+          for creating memorable travel experiences never stops.
+        </p>
+
+        {/* Status */}
+        <div className="mx-auto mt-9 flex max-w-sm items-center justify-center gap-3 rounded-xl border border-gray-200 bg-white/80 px-5 py-4 shadow-sm">
+          <span className="relative flex h-3 w-3">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-500 opacity-50" />
+            <span className="relative inline-flex h-3 w-3 rounded-full bg-green-600" />
+          </span>
+          <span className="text-sm font-medium text-gray-700">
+            Our team is working on this page
+          </span>
+        </div>
+
+        {/* Actions */}
+        <div className="mt-9 flex flex-col justify-center gap-4 sm:flex-row">
+          <Link
+            href="/"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-[#183b35] px-7 py-4 text-sm font-semibold text-white transition hover:bg-[#24564c]"
+          >
+            <ArrowLeft size={17} />
+            Back to Homepage
+          </Link>
+
+          <a
+            href="https://wa.me/918580950572"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2 rounded-full border border-[#183b35]/20 bg-white px-7 py-4 text-sm font-semibold text-[#183b35] transition hover:border-[#183b35] hover:bg-[#f5f7f5]"
+          >
+            <MessageCircle size={17} />
+            Talk to Our Team
+            <ArrowRight size={16} />
+          </a>
+        </div>
+
+        {/* Footer note */}
+        <div className="mt-16 border-t border-gray-200 pt-7">
+          <div className="flex items-center justify-center gap-2 text-sm text-gray-500">
+            <MapPin size={15} className="text-amber-700" />
+            <span>Making journeys memorable, one destination at a time.</span>
+          </div>
+          <p className="mt-3 text-xs tracking-wide text-gray-400">
+            © {new Date().getFullYear()} Shabnam Travels. All rights reserved.
+          </p>
+        </div>
       </div>
     </main>
   );

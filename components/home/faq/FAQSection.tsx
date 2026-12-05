@@ -1,5 +1,6 @@
+
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 import FAQHeader from "./FAQHeader";
 import FAQGrid, { type HomeFAQ } from "./FAQGrid";
@@ -8,66 +9,59 @@ interface FAQSectionProps {
   faqs: HomeFAQ[];
 }
 
-export default function FAQSection({
-  faqs,
-}: FAQSectionProps) {
+export default function FAQSection({ faqs }: FAQSectionProps) {
   if (faqs.length === 0) return null;
 
   return (
     <section
       id="faq"
       aria-labelledby="faq-heading"
-      className="relative overflow-hidden bg-white py-20 sm:py-24 lg:py-32"
+      className="relative overflow-hidden bg-[#F5F5EF] py-20 sm:py-24 lg:py-32"
     >
-      {/* Soft ambient details */}
+      {/* Background details */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-40 top-20 h-80 w-80 rounded-full bg-[#087E8B]/[0.045] blur-3xl"
+        className="pointer-events-none absolute -left-40 top-10 h-96 w-96 rounded-full bg-[#477B61]/[0.07] blur-3xl"
       />
 
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-40 bottom-0 h-96 w-96 rounded-full bg-[#F59E0B]/[0.045] blur-3xl"
+        className="pointer-events-none absolute -right-40 bottom-0 h-96 w-96 rounded-full bg-[#B18A50]/[0.07] blur-3xl"
       />
 
-      {/* Top editorial line */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-[#071A33]/10"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-[#183D32]/10"
       />
 
-      <div className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-        <div className="grid gap-14 lg:grid-cols-12 lg:gap-20">
-          {/* Header */}
+      <div className="relative mx-auto max-w-[1440px] px-6 sm:px-8 lg:px-12 xl:px-16">
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-20">
           <div className="lg:col-span-4">
             <FAQHeader />
           </div>
 
-          {/* Questions */}
           <div className="lg:col-span-8">
             <FAQGrid faqs={faqs} />
 
-            {/* FAQ CTA */}
-            <div className="mt-12 flex justify-start sm:mt-14 lg:mt-16">
+            <div className="mt-12 flex flex-col gap-5 border-t border-[#183D32]/15 pt-8 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <p className="font-serif text-xl text-[#183D32]">
+                  Still wondering about something?
+                </p>
+
+                <p className="mt-1 text-xs leading-6 text-[#183D32]/55">
+                  We would be happy to help you plan your journey.
+                </p>
+              </div>
+
               <Link
                 href="/faq"
-                className="group inline-flex items-center gap-4 text-sm font-semibold tracking-[0.02em] text-[#071A33] transition-colors duration-200 hover:text-[#087E8B] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#087E8B]"
+                className="group inline-flex w-fit items-center gap-3 rounded-full bg-[#183D32] py-3 pl-5 pr-3 text-xs font-semibold text-white transition-colors duration-300 hover:bg-[#477B61] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#477B61]"
               >
-                <span className="relative pb-1">
-                  View all FAQs
+                Explore all FAQs
 
-                  <span
-                    aria-hidden="true"
-                    className="absolute bottom-0 left-0 h-px w-full origin-left bg-[#071A33]/30 transition-transform duration-300 group-hover:scale-x-0"
-                  />
-                </span>
-
-                <span className="flex h-10 w-10 items-center justify-center rounded-full border border-[#071A33]/15 bg-white transition-all duration-200 group-hover:border-[#087E8B]/40 group-hover:bg-[#087E8B] group-hover:text-white">
-                  <ArrowRight
-                    aria-hidden="true"
-                    className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
-                    strokeWidth={1.7}
-                  />
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                  <ArrowUpRight size={15} />
                 </span>
               </Link>
             </div>

@@ -1,13 +1,14 @@
+
 import {
   Compass,
   Hotel,
-  
   HelpCircle,
   Info,
   Mail,
   Package,
   Home,
   BookOpen,
+  Star,
 } from "lucide-react";
 
 export const NAV_ITEMS = [
@@ -17,60 +18,46 @@ export const NAV_ITEMS = [
     icon: Home,
     hasMegaMenu: false,
   },
-
   {
     label: "Destinations",
-    href: "/destinations",
+    href: "/under-development",
     icon: Compass,
     hasMegaMenu: true,
   },
-
   {
     label: "Packages",
-    href: "/packages",
+    href: "/under-development",
     icon: Package,
     hasMegaMenu: false,
   },
-
-  {
-    label: "Hotels",
-    href: "/hotels",
-    icon: Hotel,
-    hasMegaMenu: false,
-  },
-
-  {
-    label: "Reviews",
-    href: "/testimonials",
-    icon: Hotel,
-    hasMegaMenu: false,
-  },
-
   
   {
+    label: "Reviews",
+    href: "/under-development",
+    icon: Star,
+    hasMegaMenu: false,
+  },
+  {
     label: "Blogs",
-    href: "/blogs",
+    href: "/under-development",
     icon: BookOpen,
     hasMegaMenu: false,
   },
-
   {
     label: "FAQs",
-    href: "/faq",
+    href: "/under-development",
     icon: HelpCircle,
     hasMegaMenu: false,
   },
-
   {
     label: "About",
-    href: "/about",
+    href: "/under-development",
     icon: Info,
     hasMegaMenu: false,
   },
-
   {
     label: "Contact",
-    href: "/contact",
+    href: "/under-development",
     icon: Mail,
     hasMegaMenu: false,
   },

@@ -1,65 +1,56 @@
+
 import Image from "next/image";
 
 import HeroContent from "./HeroContent";
 import HeroDestinationRail from "./HeroDestinationRail";
 import HeroTrustBar from "./HeroTrustBar";
-import { HERO_IMAGE } from "./heroData";
 
 export default function Hero() {
   return (
     <section
       aria-labelledby="hero-heading"
-      className="relative min-h-[760px] overflow-hidden bg-[#071A33] lg:min-h-[calc(100svh-20px)]"
+      className="relative isolate min-h-[850px] overflow-hidden bg-[#102D24] sm:min-h-[900px] lg:min-h-[100svh]"
     >
-      {/* Hero Image */}
-      <div className="absolute inset-0">
+      {/* Cinematic Himalayan background */}
+      <div className="absolute inset-0 -z-20">
         <Image
-          src={HERO_IMAGE.src}
-          alt={HERO_IMAGE.alt}
-          aria-hidden="true"
+          src="/images/hero/himalayan-hero.webp"
+          alt="A winding mountain road overlooking a beautiful Himalayan valley at sunrise"
           fill
           priority
           sizes="100vw"
-          quality={60}
-          className="object-cover object-[68%_center]"
+          quality={85}
+          className="object-cover object-[58%_center] sm:object-center"
         />
       </div>
 
-      {/* Left readability gradient */}
-      <div className="absolute inset-0 bg-gradient-to-r from-[#071A33]/95 via-[#071A33]/75 to-[#071A33]/10" />
+      {/* Deep forest green cinematic overlays */}
+      <div className="absolute inset-0 -z-10 bg-[#102D24]/35" />
 
-      {/* Bottom gradient */}
-      <div className="absolute inset-x-0 bottom-0 h-[48%] bg-gradient-to-t from-[#071A33] via-[#071A33]/55 to-transparent" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#102D24]/95 via-[#102D24]/75 to-[#102D24]/10" />
 
-    
+      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#102D24] via-[#102D24]/35 to-[#102D24]/15" />
 
-      {/* Editorial line */}
-      <div className="pointer-events-none absolute left-0 top-1/2 hidden h-px w-32 bg-white/20 lg:block" />
+      {/* Subtle editorial framing */}
+      <div className="pointer-events-none absolute inset-x-5 top-28 hidden border-t border-white/15 sm:block lg:inset-x-10" />
 
       {/* Main content */}
-      <div className="relative z-10 mx-auto flex min-h-[760px] max-w-[1600px] items-center px-6 pb-28 pt-36 sm:px-8 lg:min-h-[calc(100svh-20px)] lg:px-12 lg:pb-32 lg:pt-32 xl:px-16">
-        <div className="w-full">
-          <HeroContent />
-        </div>
+      <div className="relative z-10 mx-auto flex min-h-[850px] max-w-[1600px] flex-col justify-center px-5 pb-[270px] pt-32 sm:min-h-[900px] sm:px-9 sm:pb-[290px] lg:min-h-[100svh] lg:px-16 lg:pb-[260px] lg:pt-36">
+        <HeroContent />
       </div>
 
-      {/* Destination rail */}
+      {/* Destination cards — implemented in Batch 2 */}
       <HeroDestinationRail />
 
-      {/* Trust strip */}
+      {/* Bottom travel highlights — implemented in Batch 2 */}
       <HeroTrustBar />
 
-      {/* Scroll indicator */}
-      <div className="absolute bottom-8 right-8 z-20 hidden items-center gap-3 text-white/60 lg:flex">
-        <span className="text-[10px] font-medium uppercase tracking-[0.28em]">
-          Scroll to explore
+      {/* Small editorial location marker */}
+      <div className="pointer-events-none absolute right-8 top-32 z-10 hidden items-center gap-3 text-white/65 xl:flex">
+        <span className="h-px w-8 bg-[#D0B17A]" />
+        <span className="text-[9px] font-semibold uppercase tracking-[0.28em]">
+          The Himalayas · India
         </span>
-
-        <div className="flex h-10 w-10 items-center justify-center rounded-full border border-white/30">
-          <span className="text-sm" aria-hidden="true">
-            ↓
-          </span>
-        </div>
       </div>
     </section>
   );

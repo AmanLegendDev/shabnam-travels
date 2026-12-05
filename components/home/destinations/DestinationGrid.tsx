@@ -14,23 +14,28 @@ export default function DestinationGrid({
   }
 
   return (
-    <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-12 lg:gap-6">
+    <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-12 lg:gap-6">
       {destinations.map((destination, index) => {
-        // Keep the first destination's large editorial layout.
-        const isFeatured = index === 0;
+        const featured = index === 0;
+
+        const layout =
+          index === 0
+            ? "md:col-span-2 lg:col-span-7"
+            : index === 1
+              ? "md:col-span-1 lg:col-span-5"
+              : index === 2
+                ? "md:col-span-1 lg:col-span-5"
+                : "md:col-span-1 lg:col-span-7";
 
         return (
           <div
             key={destination._id}
-            className={
-              isFeatured
-                ? "md:col-span-2 lg:col-span-7"
-                : "md:col-span-1 lg:col-span-5"
-            }
+            className={layout}
           >
             <DestinationCard
               destination={destination}
-              featured={isFeatured}
+              featured={featured}
+              priority={index === 0}
             />
           </div>
         );

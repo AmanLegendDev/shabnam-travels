@@ -1,31 +1,37 @@
+
 import FooterBrand from "./FooterBrand";
-import FooterLinks from "./FooterLinks";
 import FooterContact from "./FooterContact";
+import FooterLinks from "./FooterLinks";
 import FooterBottom from "./FooterBottom";
 
 export default function Footer() {
   return (
-    <footer className="relative isolate overflow-hidden bg-[#071A33] text-[#FAF9F5]">
-      {/* Subtle background atmosphere */}
+    <footer className="relative overflow-hidden bg-[#183D32] text-white">
+      {/* Ambient decorative elements */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-40 top-0 hidden h-96 w-96 rounded-full bg-[#087E8B]/10 blur-3xl sm:block"
+        className="pointer-events-none absolute -right-40 -top-40 h-[420px] w-[420px] rounded-full border border-white/[0.045]"
       />
 
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-40 bottom-20 hidden h-80 w-80 rounded-full bg-[#1597C7]/5 blur-3xl sm:block"
+        className="pointer-events-none absolute -right-20 -top-20 h-[260px] w-[260px] rounded-full border border-white/[0.045]"
       />
 
-      <div className="relative mx-auto max-w-[1600px] px-6 sm:px-10 lg:px-16 xl:px-20">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-48 -left-32 h-[400px] w-[400px] rounded-full bg-[#B18A50]/[0.035] blur-3xl"
+      />
+
+      <div className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         {/* Main footer */}
-        <div className="grid gap-14 border-b border-white/10 py-16 sm:py-20 lg:grid-cols-12 lg:gap-10 lg:py-24">
+        <div className="grid grid-cols-1 gap-14 py-16 sm:py-20 lg:grid-cols-12 lg:gap-10 lg:py-24">
           {/* Brand */}
           <div className="lg:col-span-5">
             <FooterBrand />
           </div>
 
-          {/* Links */}
+          {/* Navigation */}
           <div className="lg:col-span-4">
             <FooterLinks />
           </div>
@@ -36,7 +42,7 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Bottom */}
+        {/* Bottom footer */}
         <FooterBottom />
       </div>
     </footer>

@@ -1,6 +1,7 @@
+
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, MapPin } from "lucide-react";
+import { ArrowUpRight, MapPin, Clock3 } from "lucide-react";
 
 import type { HomePackage } from "./FeaturedPackagesGrid";
 
@@ -22,8 +23,7 @@ export default function FeaturedPackageCard({
     packageData.gallery?.[0] ||
     "";
 
-  const destinationName =
-    packageData.destination?.name || "";
+  const destinationName = packageData.destination?.name || "";
 
   const hasDiscount =
     packageData.discountedPrice > 0 &&
@@ -41,15 +41,14 @@ export default function FeaturedPackageCard({
 
   const discountPercentage = hasDiscount
     ? Math.round(
-        ((packageData.originalPrice -
-          packageData.discountedPrice) /
+        ((packageData.originalPrice - packageData.discountedPrice) /
           packageData.originalPrice) *
           100
       )
     : 0;
 
   const highlights =
-    packageData.highlights?.filter(Boolean).slice(0, 2) || [];
+    packageData.highlights?.filter(Boolean).slice(0, 3) || [];
 
   return (
     <Link
@@ -59,14 +58,14 @@ export default function FeaturedPackageCard({
     >
       <article
         className={[
-          "relative isolate h-full overflow-hidden rounded-[28px] bg-[#071A33]",
-          "shadow-[0_18px_50px_rgba(7,26,51,0.12)]",
+          "relative isolate h-full overflow-hidden bg-[#183D32]",
+          "shadow-[0_18px_55px_rgba(24,61,50,0.10)]",
           featured
-            ? "min-h-[540px] sm:min-h-[590px] lg:min-h-[620px]"
+            ? "min-h-[540px] sm:min-h-[590px] lg:min-h-[640px]"
             : "min-h-[320px] sm:min-h-[350px] lg:min-h-[296px]",
         ].join(" ")}
       >
-        {/* Image */}
+        {/* Package image */}
         {image ? (
           <Image
             src={image}
@@ -83,8 +82,8 @@ export default function FeaturedPackageCard({
             className="object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.06]"
           />
         ) : (
-          <div className="absolute inset-0 bg-[#0D2747]">
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_25%,rgba(21,151,199,0.2),transparent_42%)]" />
+          <div className="absolute inset-0 bg-[#244C3D]">
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_25%,rgba(177,138,80,0.18),transparent_45%)]" />
           </div>
         )}
 
@@ -94,26 +93,32 @@ export default function FeaturedPackageCard({
           className={[
             "absolute inset-0",
             featured
-              ? "bg-gradient-to-t from-[#071A33] via-[#071A33]/35 to-transparent"
-              : "bg-gradient-to-t from-[#071A33] via-[#071A33]/45 to-transparent",
+              ? "bg-gradient-to-t from-[#102D24] via-[#183D32]/40 to-transparent"
+              : "bg-gradient-to-t from-[#102D24] via-[#183D32]/55 to-transparent",
           ].join(" ")}
         />
 
-        {/* Top accent */}
         <div
           aria-hidden="true"
-          className="absolute left-6 top-6 h-px w-10 bg-[#F59E0B] transition-all duration-500 group-hover:w-16"
+          className="absolute inset-0 bg-black/5 transition-colors duration-500 group-hover:bg-black/15"
+        />
+
+        {/* Gold accent */}
+        <div
+          aria-hidden="true"
+          className="absolute left-6 top-6 h-px w-10 bg-[#D0B17A] transition-all duration-500 group-hover:w-16"
         />
 
         {/* Position */}
-        <span className="absolute right-6 top-5 font-serif text-sm text-white/50">
+        <span className="absolute right-6 top-5 font-serif text-sm font-light text-white/65">
           {String(position).padStart(2, "0")}
         </span>
 
         {/* Featured badge */}
         {featured && (
           <div className="absolute left-6 top-10">
-            <span className="inline-flex items-center rounded-full border border-white/15 bg-[#071A33]/35 px-3 py-1.5 text-[9px] font-semibold uppercase tracking-[0.18em] text-white/85 backdrop-blur-md">
+            <span className="inline-flex items-center gap-2 border border-white/20 bg-[#183D32]/50 px-3 py-2 text-[9px] font-semibold uppercase tracking-[0.2em] text-white/90 backdrop-blur-md">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#D0B17A]" />
               Featured Journey
             </span>
           </div>
@@ -123,27 +128,27 @@ export default function FeaturedPackageCard({
         <div
           className={[
             "absolute inset-x-0 bottom-0",
-            featured ? "p-6 sm:p-8 lg:p-9" : "p-5 sm:p-6",
+            featured ? "p-6 sm:p-8 lg:p-10" : "p-5 sm:p-6",
           ].join(" ")}
         >
           {/* Destination */}
           {destinationName && (
-            <div className="mb-3 flex items-center gap-2 text-white/65">
+            <div className="mb-3 flex items-center gap-2 text-white/75">
               <MapPin
                 aria-hidden="true"
-                className="h-3.5 w-3.5 text-[#1597C7]"
+                className="h-3.5 w-3.5 text-[#D0B17A]"
               />
 
-              <span className="text-[9px] font-medium uppercase tracking-[0.18em]">
+              <span className="text-[9px] font-semibold uppercase tracking-[0.2em]">
                 {destinationName}
               </span>
             </div>
           )}
 
-          {/* Title */}
+          {/* Package title */}
           <h3
             className={[
-              "max-w-2xl font-serif leading-[0.95] tracking-[-0.025em] text-white",
+              "max-w-2xl font-serif font-medium leading-[1.02] tracking-[-0.035em] text-white",
               featured
                 ? "text-4xl sm:text-5xl lg:text-6xl"
                 : "text-2xl sm:text-3xl",
@@ -156,7 +161,7 @@ export default function FeaturedPackageCard({
           {packageData.shortDescription && (
             <p
               className={[
-                "mt-4 leading-6 text-white/70",
+                "mt-4 leading-7 text-white/75",
                 featured
                   ? "max-w-xl text-sm sm:text-base"
                   : "line-clamp-2 max-w-lg text-xs sm:text-sm",
@@ -166,10 +171,10 @@ export default function FeaturedPackageCard({
             </p>
           )}
 
-          {/* Bottom details */}
+          {/* Details and price */}
           <div
             className={[
-              "flex gap-4 border-t border-white/15 pt-5",
+              "flex gap-4 border-t border-white/20 pt-5",
               featured
                 ? "mt-6 items-end justify-between"
                 : "mt-5 items-center justify-between",
@@ -179,22 +184,25 @@ export default function FeaturedPackageCard({
               {/* Duration */}
               {packageData.duration && (
                 <div>
-                  <p className="text-[8px] uppercase tracking-[0.18em] text-white/40">
+                  <p className="text-[8px] font-medium uppercase tracking-[0.18em] text-white/50">
                     Duration
                   </p>
-                  <p className="mt-1 text-xs font-medium text-white/85">
+
+                  <p className="mt-1 inline-flex items-center gap-1.5 text-xs font-medium text-white/90">
+                    <Clock3 size={12} className="text-[#D0B17A]" />
                     {packageData.duration}
                   </p>
                 </div>
               )}
 
-              {/* Difficulty */}
+              {/* Travel style */}
               {packageData.difficulty && (
                 <div>
-                  <p className="text-[8px] uppercase tracking-[0.18em] text-white/40">
-                    Style
+                  <p className="text-[8px] font-medium uppercase tracking-[0.18em] text-white/50">
+                    Travel style
                   </p>
-                  <p className="mt-1 text-xs font-medium capitalize text-white/85">
+
+                  <p className="mt-1 text-xs font-medium capitalize text-white/90">
                     {packageData.difficulty}
                   </p>
                 </div>
@@ -203,17 +211,17 @@ export default function FeaturedPackageCard({
               {/* Price */}
               {hasPrice && (
                 <div>
-                  <p className="text-[8px] uppercase tracking-[0.18em] text-white/40">
+                  <p className="text-[8px] font-medium uppercase tracking-[0.18em] text-white/50">
                     Starting from
                   </p>
 
-                  <div className="mt-1 flex items-center gap-2">
-                    <span className="text-xs font-semibold text-white">
+                  <div className="mt-1 flex flex-wrap items-center gap-2">
+                    <span className="text-sm font-semibold text-white">
                       ₹{displayPrice.toLocaleString("en-IN")}
                     </span>
 
                     {hasDiscount && (
-                      <span className="text-[10px] text-white/40 line-through">
+                      <span className="text-[10px] text-white/50 line-through">
                         ₹{packageData.originalPrice.toLocaleString("en-IN")}
                       </span>
                     )}
@@ -222,14 +230,14 @@ export default function FeaturedPackageCard({
               )}
             </div>
 
-            {/* Arrow */}
+            {/* Explore arrow */}
             <span
               aria-hidden="true"
               className={[
                 "flex shrink-0 items-center justify-center rounded-full",
-                "bg-[#FAF9F5] text-[#071A33]",
+                "bg-[#FAF9F5] text-[#183D32]",
                 "transition-all duration-500",
-                "group-hover:rotate-45 group-hover:bg-[#087E8B] group-hover:text-white",
+                "group-hover:rotate-45 group-hover:bg-[#D0B17A]",
                 featured ? "h-12 w-12" : "h-10 w-10",
               ].join(" ")}
             >
@@ -245,7 +253,7 @@ export default function FeaturedPackageCard({
               {highlights.map((highlight) => (
                 <span
                   key={highlight}
-                  className="rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-[9px] font-medium text-white/65 backdrop-blur-sm"
+                  className="rounded-full border border-white/20 bg-white/[0.07] px-3 py-1.5 text-[9px] font-medium text-white/80 backdrop-blur-sm"
                 >
                   {highlight}
                 </span>
@@ -253,9 +261,9 @@ export default function FeaturedPackageCard({
             </div>
           )}
 
-          {/* Discount */}
+          {/* Discount badge */}
           {featured && discountPercentage > 0 && (
-            <span className="absolute right-6 bottom-[88px] rounded-full bg-[#F59E0B] px-3 py-1.5 text-[9px] font-bold uppercase tracking-[0.12em] text-[#071A33]">
+            <span className="absolute right-6 top-[-42px] rounded-full bg-[#D0B17A] px-3 py-1.5 text-[9px] font-bold uppercase tracking-[0.12em] text-[#183D32] sm:right-8">
               {discountPercentage}% off
             </span>
           )}
@@ -264,7 +272,7 @@ export default function FeaturedPackageCard({
         {/* Hover border */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 rounded-[28px] border border-white/0 transition-colors duration-500 group-hover:border-white/20"
+          className="pointer-events-none absolute inset-0 border border-white/0 transition-colors duration-500 group-hover:border-white/25"
         />
       </article>
     </Link>
